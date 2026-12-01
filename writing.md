@@ -1,8 +1,15 @@
 # Writing documentation
 
-This guide applies to everything written in Excentric repositories: READMEs, guides, setup steps, issues, pull request descriptions, code comments and the text that site editors see in wp-admin. It applies to people and to AI tools. If an AI tool or plugin has its own writing rules, this guide takes priority.
+This guide applies to everything written in Excentric repositories, by people and by AI tools. If an AI tool or plugin has its own writing rules, this guide takes priority.
 
-The rules are based on ASD-STE100 Simplified Technical English, a controlled language for technical manuals. The aim is text that a reader outside the project understands on the first read, and that reads as written by a person.
+The text has two audiences:
+
+| Part | Who reads it | What it covers |
+|---|---|---|
+| Project text | A person who works on the project | READMEs, guides, setup steps, plans, code comments, issues, pull request descriptions, commit messages and logs |
+| Product text | A person who uses the product | Text in wp-admin, the interface of an app, emails, alerts, reports, what a script prints, and changelog entries that users see |
+
+The rules up to "Code comments" apply to both parts. "Product text" adds the rules for what users read. The aim is text that a reader outside the project understands on the first read, and that reads as written by a person.
 
 ## Structure
 
@@ -17,10 +24,10 @@ The rules are based on ASD-STE100 Simplified Technical English, a controlled lan
 
 1. Write instructions in the imperative, one instruction in each sentence or step: "Run `composer install`."
 2. Put the condition before the instruction: "If the checks fail, open the log."
-3. Keep instructions to 20 words or fewer, and descriptions to 25 words or fewer.
-4. Use the active voice, and name who does the action: "An Excentric developer deploys production", not "Production is deployed".
-5. Use simple tenses. Write "the deploy finished", not "the deploy has finished".
-6. Do not join a second idea with a comma and an "-ing" verb. Write "The script sets the merge options. This removes a manual step.", not "The script sets the merge options, removing a manual step."
+3. Split a sentence that a reader has to read twice. There's no word limit.
+4. Use the active voice by default. In a procedure, name who does each step: "An Excentric developer deploys production", not "Production is deployed".
+5. Use the tense that fits: the future for what will happen, and the perfect ("the deploy has finished") where it's the natural one.
+6. Two facts about the same thing can share a sentence. Join a consequence to its cause with "which", "so" or a spaced en dash (–), not with a comma and an "-ing" verb. Write "The script sets the merge options, which removes a manual step.", not "The script sets the merge options, removing a manual step." A sentence that needs both "so" and a dash is two sentences.
 7. Give the reader each fact before the step that needs it: the folder to work in, the account to sign in with, or the earlier step that must be complete.
 8. In a warning, put the instruction first and the risk second: "Do not push a database to production. It replaces the content that clients entered."
 9. Write full sentences, with a subject, a verb and the articles. Do not put a list of nouns after a colon in place of a sentence. Write "The pause button sits at the bottom right.", not "Pause / play: bottom right."
@@ -29,10 +36,10 @@ The rules are based on ASD-STE100 Simplified Technical English, a controlled lan
 
 1. Contractions are fine: "don't", "it's", "can't". Write the full form when a step needs the emphasis: "Do not merge this branch."
 2. Use Canadian spelling in our own documentation: colour, behaviour, centre, licence (noun), license (verb), catalogue, cancelled. Use the "-ize" endings: organization, customize. Write the names of buttons and settings exactly as the software shows them, even when they use American spelling. Text on a client's site follows the client's spelling. Write it under "Things to know" in the site's README.
-3. Use "can" for a possibility, "must" for a requirement and "do not" for a prohibition. Do not use should, would, may, might or could. If a "should" is a requirement, write "must". If it is optional, say that it is optional.
+3. Use "must" for a requirement, "can" for an option and "do not" for a prohibition. Use "may" and "might" only for real doubt. "Would" and "could" are fine in a condition: "This would break the build." Do not use "should" for a requirement, because the reader can't tell whether it is one. Write "must", or say that the step is optional.
 4. Use one word for one meaning throughout a document. The Excentric terms are in the table below.
 5. Define a technical term the first time you use it, in fewer than ten words. Do not define product names (WordPress, GitHub, Composer).
-6. Do not use words that add no fact: simply, just, easily, seamlessly, robust, powerful, comprehensive, leverage, crucial, "in order to", "it is worth noting", "please note". Do not tell the reader that something is important. Give the fact, and the reader can see why it matters.
+6. Do not use words that add no fact: simply, just, easily, seamlessly, robust, powerful, comprehensive, leverage, crucial, "in order to", "it is worth noting", "please note". "Please" in a request to the reader is fine (see "Product text"). Do not tell the reader that something is important. Give the fact, and the reader can see why it matters.
 7. Name the items instead of writing "etc." Write "for example" instead of "e.g." and "that is" instead of "i.e."
 8. Break a chain of more than three nouns with a preposition: "the deploy key for WP Engine", not "the WP Engine SSH deploy key secret".
 
@@ -51,7 +58,7 @@ The rules are based on ASD-STE100 Simplified Technical English, a controlled lan
 
 ## Punctuation and formatting
 
-1. Do not use semicolons or em-dashes. Write two sentences, or use a word that names the relation: because, but, so, for example.
+1. Do not use semicolons or em-dashes (—). Write two sentences, use a word that names the relation (because, but, so, for example), or join a consequence with a spaced en dash (–).
 2. Use bold only for the names of buttons, menus and fields (**Squash and merge**, **Settings → Branches**), and for the labels in the first column of a fact table without a header row. Do not use bold for emphasis or as a lead-in at the start of a list item.
 3. Put code, commands, file names, folder names, branch names and settings values in backticks: `composer.json`, `main`, `DEPLOY_PLUGINS`.
 4. Do not use emoji or exclamation marks.
@@ -76,7 +83,26 @@ After:
 
 > // The fields of the Page Header block: the header, the numbers, the slideshow and the page options. WordPress saves them with the page. The templates title.php, slider.php and footer.php use them.
 
-## Text in the admin
+## Product text
+
+Product text talks to a person about their own site or work. It reads like a colleague talking, not like a manual.
+
+### Messages to people
+
+These rules apply to emails, alerts, notifications, reports and messages in an app's interface.
+
+1. Say what happens next in the future tense: "The plugin will try again in an hour, and will email you if it fails."
+2. Say what it means for the reader, in their words, and stay true to what happened. Name the thing that happened, not a simpler or scarier one.
+3. Mark an inference as one: "appears to", "looks like". Data shows what happened, but why it happened is a guess.
+4. When the message asks the reader to act, ask politely and say how urgent it is: "Please renew the licence before 12 November." A short notice or an inline error has the action alone. Do not write "Please try again": it asks for nothing new.
+5. Read it out loud as if you sent it to a colleague.
+
+| Before | After |
+|---|---|
+| The sync keeps retrying and will email you when it works. | The sync will keep trying, and will email you when it works. |
+| It is guessing passwords. Block the address. | It appears to be guessing passwords – please block the address as soon as you can. |
+
+### Text in the admin
 
 These rules apply to the text that site editors see in wp-admin: field labels, help text, block names and descriptions, notices and settings pages.
 
@@ -93,7 +119,7 @@ These rules apply to the text that site editors see in wp-admin: field labels, h
 | Help text: One line per row. | Help text: Put each line of the address on its own line. |
 | Help text: The sign-up box in the Display Posts block. | Help text: The sign-up box in the News & Events block. |
 
-## Messages from scripts
+### Messages from scripts
 
 These rules apply to what a script or command prints while it runs: deploy scripts, setup scripts and WP-CLI commands.
 
@@ -111,7 +137,7 @@ These rules apply to what a script or command prints while it runs: deploy scrip
 
 ## What does not change
 
-Code, commands, file paths, error messages, quotations and product names stay exactly as they are. Pull request titles keep their own format, `Area: what changed`, from [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages-and-pull-request-titles).
+Code, commands, file paths, quoted error messages, quotations and product names stay exactly as they are. Pull request titles keep their own format, `Area: what changed`, from [CONTRIBUTING.md](CONTRIBUTING.md#commit-messages-and-pull-request-titles).
 
 Changelogs, QA reports and other dated records are not rewritten after they are written. New entries follow this guide.
 
@@ -134,7 +160,8 @@ After:
 
 ## Before you publish
 
-1. Search for `;`, `—`, `should`, `may`, `could`, `would`, `has been`, `etc.`, `e.g.`, `thus` and `**`. Fix each one that is not in code or a button name.
-2. Find the three longest sentences. If one has more than 25 words, split it.
-3. Read each step. If it depends on a folder, an account or an earlier step, name it.
-4. In our own documentation, search for American spellings: color, behavior, center, license (as a noun).
+1. Search for `;`, `—`, `etc.`, `e.g.`, `thus` and `**`. Fix each one that is not in code or a button name.
+2. Search for `should`. Fix each one that states a requirement.
+3. Read the three longest sentences out loud. If one needs a second read, split it.
+4. Read each step. If it depends on a folder, an account or an earlier step, name it.
+5. In our own documentation, search for American spellings: color, behavior, center, license (as a noun).
