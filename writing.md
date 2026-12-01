@@ -64,6 +64,7 @@ The rules up to "Code comments" apply to both parts. "Product text" adds the rul
 4. Do not use emoji or exclamation marks.
 5. Use GitHub's alert blocks (`> [!IMPORTANT]`, `> [!WARNING]`) only for a warning that can cause damage or data loss. Use one or two in a document at most.
 6. Write placeholders as `<description>` in angle brackets, so they are easy to find and replace: `<client>-website`.
+7. In a guide or a rule, show an example as a pattern with placeholders first, then at most one short made-up instance: `<Verb> by <who> to <purpose>`, for example "Set by the booking tool to remember the dates you picked." Name the root problem, not the case that showed it. Do not use a real client, product or server as the example, because a reader copies it and misses the pattern.
 
 ## Code comments
 
@@ -123,17 +124,17 @@ These rules apply to the text that site editors see in wp-admin: field labels, h
 
 These rules apply to a short text that describes one thing to the person who reads a list or a settings page: a cookie in the cookie banner, a setting, a plugin, a file, or a row in a table.
 
-1. Write one full sentence: who or what acts, then "to" and the purpose. "Set by Hotjar to check whether the visitor details it saved for this session are still up to date."
+1. Write one full sentence: who or what acts, then "to" and the purpose. The pattern is `<Verb> by <who> to <purpose>`, for example "Set by the booking tool to remember the dates you picked."
 2. Start with the verb. The label beside the description already names the thing, so do not start with "This cookie" or "This setting".
-3. Say the purpose in the reader's words by default: "the visitor details it saved", not "User Attributes sent through the Identify API". Keep a product name that the reader can look up, for example "Hotjar".
+3. Say the purpose in the reader's words by default: "the dates you picked", not "the `travel_dates` value of the Booking API". Keep a product name that the reader can look up.
 4. Keep it in one sentence. Do not cut it into two clipped sentences: the second one has no subject. If the description needs a second sentence, write that one in full.
-5. Use the explicit form where the text must state things exactly: legal text, a privacy or cookie policy, a contract, or a compliance record. Name the thing, and keep the exact terms and the scope: "This cookie is set by Hotjar to know whether the User Attributes sent through the Hotjar Identify API are cached and up to date for the duration of the session." It is still one full sentence with who acts and the purpose. Do not pad it with "in order to".
+5. Use the explicit form where the text must state things exactly: legal text, a privacy or cookie policy, a contract, or a compliance record. Name the thing, and keep the exact terms and the scope. The pattern is `This cookie is set by <tool> to <exact purpose, in its own terms> for <scope>.` It is still one full sentence with who acts and the purpose. Do not pad it with "in order to".
 6. Pick the form by what the text is for, not by the text around it. If nothing says that the text must be exact, write the plain form, also next to entries that a vendor wrote. If you cannot tell, ask the client, or give both.
 
 | Before | After |
 |---|---|
-| Set by Hotjar. Checks whether saved visitor data is up to date. | Set by Hotjar to check whether the visitor details it saved for this session are still up to date. |
-| Explicit form, padded: This cookie stores User Attributes that are sent through the Hotjar Identify API to be cached for the duration of the session, in order to know when an attribute has to be changed and updated. | Explicit form: This cookie is set by Hotjar to know whether the User Attributes sent through the Hotjar Identify API are cached and up to date for the duration of the session. |
+| Set by the booking tool. Remembers the dates you picked. | Set by the booking tool to remember the dates you picked. |
+| Explicit form, padded: This cookie stores the `travel_dates` value that is returned through the Booking API to be cached for the duration of the session, in order to know when a date has to be changed and updated. | Explicit form: This cookie is set by the booking tool to store the `travel_dates` value that its Booking API returns, for the duration of the session. |
 | Blocks: hero, with slider. | Shows the large image at the top of a page, with an optional slideshow. |
 
 ### Messages from scripts
@@ -161,8 +162,8 @@ Pick the form by what the text is for, before you write it. Each row points to t
 | A step ([Sentences](#sentences)) | The imperative, with one instruction | Run `composer install`. |
 | A warning ([Sentences](#sentences)) | The instruction first, then the risk | Do not push a database to production. It replaces the content that clients entered. |
 | A code comment ([Code comments](#code-comments)) | Full sentences that say why, and how to change the code safely | The menu closes on Escape, because keyboard users have no other way out. |
-| A description of a thing ([Descriptions](#descriptions)) | One full sentence that starts with a verb: who or what acts, then "to" and the purpose | Set by Hotjar to check whether the visitor details it saved for this session are still up to date. |
-| The same description in legal or compliance text ([Descriptions](#descriptions)) | The same sentence, with the thing named and the exact terms kept | This cookie is set by Hotjar to know whether the User Attributes sent through the Hotjar Identify API are cached and up to date for the duration of the session. |
+| A description of a thing ([Descriptions](#descriptions)) | One full sentence that starts with a verb: who or what acts, then "to" and the purpose | Set by the booking tool to remember the dates you picked. |
+| The same description in legal or compliance text ([Descriptions](#descriptions)) | The same sentence, with the thing named and the exact terms kept | This cookie is set by the booking tool to store the `travel_dates` value that its Booking API returns, for the duration of the session. |
 | Help text in wp-admin ([Text in the admin](#text-in-the-admin)) | What the field does or what to enter, in one or two sentences | Put each line of the address on its own line. |
 | A message about what comes next ([Messages to people](#messages-to-people)) | The future tense | The sync will keep trying, and will email you when it works. |
 | A request to act ([Messages to people](#messages-to-people)) | "Please", the action, and how urgent it is | Please renew the licence before 12 November. |
