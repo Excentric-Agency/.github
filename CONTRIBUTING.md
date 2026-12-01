@@ -1,6 +1,6 @@
 # Contributing to Excentric repositories
 
-These standards apply to every repository in the Excentric-Agency organization, unless the README of a repository says otherwise. Write documentation and issues as described in [writing.md](writing.md).
+These standards apply to every repository in the Excentric-Agency organization, unless the README of a repository says otherwise. Write documentation, issues and the text that users see as described in [writing.md](writing.md).
 
 ## New repositories
 
