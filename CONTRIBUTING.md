@@ -119,6 +119,16 @@ The **Checks** workflow runs on each pull request. It checks PHP syntax, the Wor
 2. Change the code so that one part controls it. If that needs a rewrite of the feature, rewrite it in its own pull request.
 3. Show the fix. Describe a test that shows the bug before the change and shows that the bug is gone after it. Put the test and its result in the pull request.
 
+### ACF field groups
+
+Lay out the field groups of every block the same way, so that site editors find each field where they expect it.
+
+1. Use one "Content" tab when the block has six content fields or fewer.
+2. Give a larger block one tab for each job. Never make a tab with a single small field.
+3. Put heading levels, sizes and widths last, in a "Display options" tab.
+4. Make an on/off setting a switch (true/false with the switch UI), with a sentence that says what "on" does.
+5. Put help text below the field (`"instruction_placement": "field"`).
+
 ## Commit messages and pull request titles
 
 With squash merging, the title of the pull request becomes the commit message on `main`. Commits on a branch can be informal.
@@ -188,6 +198,8 @@ The template repositories (`excentric-wp-site-template`, `excentric-wp-plugin-te
 A change to a template applies only to repositories that are made from it after the change. Existing repositories do not change. If the change is also necessary for them, for example a fix to a workflow, make the same change in each repository with its own pull request.
 
 A change to the guides, pull request template or issue forms in this repository applies to all repositories immediately. Repositories that have their own copy of a file keep their copy.
+
+When a pull request changes a rule in a guide, check the `AGENTS.md` of the site template. It repeats the main rules for AI tools. If the rule is there, change it and its date line in a pull request of the template, and name that pull request in the description of the first one.
 
 Write template changes in the pull request description, so that the person who starts the next project knows what changed.
 
