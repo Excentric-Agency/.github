@@ -119,6 +119,23 @@ These rules apply to the text that site editors see in wp-admin: field labels, h
 | Help text: One line per row. | Help text: Put each line of the address on its own line. |
 | Help text: The sign-up box in the Display Posts block. | Help text: The sign-up box in the News & Events block. |
 
+### Descriptions
+
+These rules apply to a short text that describes one thing to the person who reads a list or a settings page: a cookie in the cookie banner, a setting, a plugin, a file, or a row in a table.
+
+1. Write one full sentence: who or what acts, then "to" and the purpose. "Set by Hotjar to check whether the visitor details it saved for this session are still up to date."
+2. Start with the verb. The label beside the description already names the thing, so do not start with "This cookie" or "This setting".
+3. Say the purpose in the reader's words by default: "the visitor details it saved", not "User Attributes sent through the Identify API". Keep a product name that the reader can look up, for example "Hotjar".
+4. Keep it in one sentence. Do not cut it into two clipped sentences: the second one has no subject. If the description needs a second sentence, write that one in full.
+5. Use the explicit form where the text must state things exactly: legal text, a privacy or cookie policy, a contract, or a compliance record. Name the thing, and keep the exact terms and the scope: "This cookie is set by Hotjar to know whether the User Attributes sent through the Hotjar Identify API are cached and up to date for the duration of the session." It is still one full sentence with who acts and the purpose. Do not pad it with "in order to".
+6. Pick the form by what the text is for, not by the text around it. If nothing says that the text must be exact, write the plain form, also next to entries that a vendor wrote. If you cannot tell, ask the client, or give both.
+
+| Before | After |
+|---|---|
+| Set by Hotjar. Checks whether saved visitor data is up to date. | Set by Hotjar to check whether the visitor details it saved for this session are still up to date. |
+| Explicit form, padded: This cookie stores User Attributes that are sent through the Hotjar Identify API to be cached for the duration of the session, in order to know when an attribute has to be changed and updated. | Explicit form: This cookie is set by Hotjar to know whether the User Attributes sent through the Hotjar Identify API are cached and up to date for the duration of the session. |
+| Blocks: hero, with slider. | Shows the large image at the top of a page, with an optional slideshow. |
+
 ### Messages from scripts
 
 These rules apply to what a script or command prints while it runs: deploy scripts, setup scripts and WP-CLI commands.
@@ -134,6 +151,26 @@ These rules apply to what a script or command prints while it runs: deploy scrip
 | `== copy the files (2.4)` | `Copying the files…` |
 | `Success: Made 53522 replacements.` and a table | `53522 addresses now point to the copy.` |
 | `Delete these 1 backups?` | `Delete 1 backup (586 MB)?` |
+
+## The form for each kind of text
+
+Pick the form by what the text is for, before you write it. Each row points to the section with its rules.
+
+| Text | Form | Example |
+|---|---|---|
+| A step ([Sentences](#sentences)) | The imperative, with one instruction | Run `composer install`. |
+| A warning ([Sentences](#sentences)) | The instruction first, then the risk | Do not push a database to production. It replaces the content that clients entered. |
+| A code comment ([Code comments](#code-comments)) | Full sentences that say why, and how to change the code safely | The menu closes on Escape, because keyboard users have no other way out. |
+| A description of a thing ([Descriptions](#descriptions)) | One full sentence that starts with a verb: who or what acts, then "to" and the purpose | Set by Hotjar to check whether the visitor details it saved for this session are still up to date. |
+| The same description in legal or compliance text ([Descriptions](#descriptions)) | The same sentence, with the thing named and the exact terms kept | This cookie is set by Hotjar to know whether the User Attributes sent through the Hotjar Identify API are cached and up to date for the duration of the session. |
+| Help text in wp-admin ([Text in the admin](#text-in-the-admin)) | What the field does or what to enter, in one or two sentences | Put each line of the address on its own line. |
+| A message about what comes next ([Messages to people](#messages-to-people)) | The future tense | The sync will keep trying, and will email you when it works. |
+| A request to act ([Messages to people](#messages-to-people)) | "Please", the action, and how urgent it is | Please renew the licence before 12 November. |
+| A step that a script is running ([Messages from scripts](#messages-from-scripts)) | The "-ing" form and an ellipsis | Copying the files… |
+| The result of a step ([Messages from scripts](#messages-from-scripts)) | What changed, with the numbers | 120 files updated (35 MB). |
+| A heading or a label ([Structure](#structure)) | A noun in sentence case | Plugin updates |
+
+When a text fits no row, write it as you would say it to a colleague, in one or two full sentences.
 
 ## What does not change
 
@@ -165,3 +202,4 @@ After:
 3. Read the three longest sentences out loud. If one needs a second read, split it.
 4. Read each step. If it depends on a folder, an account or an earlier step, name it.
 5. In our own documentation, search for American spellings: color, behavior, center, license (as a noun).
+6. Read each description of a thing. It is one full sentence that says who or what acts and the purpose, in the reader's words, or with the exact terms where the text must be exact.
