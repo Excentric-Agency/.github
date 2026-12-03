@@ -129,6 +129,14 @@ Lay out the field groups of every block the same way, so that site editors find 
 4. Make an on/off setting a switch (true/false with the switch UI), with a sentence that says what "on" does.
 5. Put help text below the field (`"instruction_placement": "field"`).
 
+### Block previews in the editor
+
+A block preview in the editor looks like the site, but it does not act like it.
+
+1. Make a click on a link, a button, a tab or a form field inside a block select the block. It must not follow the link, switch the tab or send the form. The block is edited in the sidebar.
+2. Keep the interaction only in a block whose whole job is that interaction, for example an accordion block or a slider block. An accordion or tabs inside a general content block do not respond to clicks.
+3. Put the rule in the editor stylesheet (`add_editor_style()`), so that the site does not change. For ACF blocks: `[data-type^="acf/"] :is(a, button, input, select, textarea, summary, label, [role="tab"]) { pointer-events: none; }`.
+
 ## Commit messages and pull request titles
 
 With squash merging, the title of the pull request becomes the commit message on `main`. Commits on a branch can be informal.
