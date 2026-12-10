@@ -92,15 +92,17 @@ Product text talks to a person about their own site or work. It reads like a col
 
 These rules apply to emails, alerts, notifications, reports and messages in an app's interface.
 
-1. Say what happens next in the future tense: "The plugin will try again in an hour, and will email you if it fails."
-2. Say what it means for the reader, in their words, and stay true to what happened. Name the thing that happened, not a simpler or scarier one.
-3. Mark an inference as one: "appears to", "looks like". Data shows what happened, but why it happened is a guess.
-4. When the message asks the reader to act, ask politely and say how urgent it is: "Please renew the licence before 12 November." A short notice or an inline error has the action alone. Do not write "Please try again": it asks for nothing new.
-5. Read it out loud as if you sent it to a colleague.
+1. Say what happens next in the future tense: "The plugin will try the sync again in an hour, and will email you if it fails."
+2. Let each verb name what it acts on: "will keep trying to upload the files", not "will keep trying". A reader who sees only this sentence must know what is tried, checked or continued.
+3. Say what it means for the reader, in their words, and stay true to what happened. Name the thing that happened, not a simpler or scarier one.
+4. Mark an inference as one: "appears to", "looks like". Data shows what happened, but why it happened is a guess.
+5. When the message asks the reader to act, ask politely and say how urgent it is: "Please renew the licence before 12 November." A short notice or an inline error has the action alone. Do not write "Please try again": it asks for nothing new.
+6. Read it out loud as if you sent it to a colleague.
 
 | Before | After |
 |---|---|
-| The sync keeps retrying and will email you when it works. | The sync will keep trying, and will email you when it works. |
+| The sync keeps trying to upload the files and will email you when it works. | The sync will keep trying to upload the files, and will email you when it works. |
+| The plugin will check again in an hour. | The plugin will check the licence again in an hour. |
 | It is guessing passwords. Block the address. | It appears to be guessing passwords – please block the address as soon as you can. |
 
 ### Text in the admin
@@ -165,7 +167,7 @@ Pick the form by what the text is for, before you write it. Each row points to t
 | A description of a thing ([Descriptions](#descriptions)) | One full sentence that starts with a verb: who or what acts, then "to" and the purpose | Set by the booking tool to remember the dates you picked. |
 | The same description in legal or compliance text ([Descriptions](#descriptions)) | The same sentence, with the thing named and the exact terms kept | This cookie is set by the booking tool to store the `travel_dates` value that its Booking API returns, for the duration of the session. |
 | Help text in wp-admin ([Text in the admin](#text-in-the-admin)) | What the field does or what to enter, in one or two sentences | Put each line of the address on its own line. |
-| A message about what comes next ([Messages to people](#messages-to-people)) | The future tense | The sync will keep trying, and will email you when it works. |
+| A message about what comes next ([Messages to people](#messages-to-people)) | The future tense | The sync will keep trying to upload the files, and will email you when it works. |
 | A request to act ([Messages to people](#messages-to-people)) | "Please", the action, and how urgent it is | Please renew the licence before 12 November. |
 | A step that a script is running ([Messages from scripts](#messages-from-scripts)) | The "-ing" form and an ellipsis | Copying the files… |
 | The result of a step ([Messages from scripts](#messages-from-scripts)) | What changed, with the numbers | 120 files updated (35 MB). |
